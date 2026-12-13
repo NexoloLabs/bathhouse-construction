@@ -6,6 +6,8 @@ import "./opening.css";
 import "./scenes.css";
 import "./sections.css";
 import "./forms.css";
+import "./motion.css";
+import "./previews.css";
 
 const display=localFont({src:"./fonts/NotoSerifDisplay.woff2",weight:"400",style:"normal",display:"swap",variable:"--display",adjustFontFallback:"Times New Roman"});
 const text=localFont({src:"./fonts/GolosText.woff2",weight:"400 600",style:"normal",display:"swap",variable:"--body"});

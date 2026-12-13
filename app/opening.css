@@ -7,7 +7,7 @@
 .quick a,.own{font-size:clamp(11px,1vw,18px);font-weight:500;text-transform:uppercase;letter-spacing:.06em;display:inline-flex;align-items:center;min-height:32px}
 .quick a{min-height:clamp(31px,3.8svh,46px)}
 .own{color:var(--pale);justify-self:end;align-items:center;gap:.8em;border-bottom:1px solid #e6d3be9c;min-height:44px}
-.own:hover,.quick a:hover,.toggle-menu:hover{color:var(--honey);text-decoration:none}
+.own:hover:where(html[data-hand=mouse] *),.quick a:hover:where(html[data-hand=mouse] *),.toggle-menu:hover:where(html[data-hand=mouse] *){color:var(--honey);text-decoration:none}
 .own svg{color:var(--accent);width:1.4em;height:1.4em}
 .offer{position:absolute;top:23.1%;left:var(--left);width:min(46.7vw,72.7svh);z-index:2}
 .offer p{font-size:clamp(16px,min(1.53vw,2.57svh),30px);line-height:1.34;margin-block:3.1svh 4.65svh;text-wrap:balance}
@@ -95,4 +95,3 @@
  .offer p{font-size:clamp(16px,1.8vw,23px)}
  .dusk .architecture{width:81vw;bottom:23%}
 }
-

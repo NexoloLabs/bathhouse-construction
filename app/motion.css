@@ -1,0 +1,71 @@
+/* Nothing below is required for basic reading or navigation. */
+#threshold{display:none;position:fixed;inset:0;z-index:1000;background:var(--night);color:var(--honey);place-content:center;justify-items:center;gap:25px;padding:1.5rem;text-align:center}
+#threshold:is([data-phase=pending],[data-phase=error]){display:grid}
+#threshold svg{width:clamp(115px,12vw,180px)}
+#threshold .trace{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--done,0))}
+#threshold .recovery,#threshold[data-phase=error]>.sr{display:none}
+#threshold[data-phase=error] .recovery{display:block;color:var(--heading)}
+.recovery button{display:inline-flex;align-items:center;color:var(--accent);min-height:44px;margin-inline:1em;text-decoration:underline}
+html:has(#threshold[data-phase=pending]) .dusk .bounce{opacity:.36}
+html:has(#threshold[data-phase]) :is(#cutaway,#plot,#projects,#construction,#contacts,footer,dialog) .art-object img:not([data-pixels$=ready]){
+ background-image:var(--study);background-size:contain;background-position:center;background-repeat:no-repeat
+}
+html:has(#threshold[data-phase]) :is(#projects,dialog) .art-scene .layer:is(.forest,.sky) img:not([data-pixels$=ready]),
+html:has(#threshold[data-phase]) #contacts>.layer .art-object img:not([data-pixels$=ready]){background-size:cover}
+.zone-light{position:absolute;inset:0 auto auto 0;width:100%;height:auto;aspect-ratio:1/1;pointer-events:none;mix-blend-mode:screen}
+#construction,.workshop{position:relative}
+@media (prefers-reduced-motion:no-preference){
+ .swing-all{display:none}
+ .pin>span:after{transition:transform .2s ease-out,opacity .18s ease-out}
+ .pin[aria-expanded=true]>span:after{display:block;transform:translate(-50%,-50%) rotate(0deg);opacity:0}
+ .zone-light path{transition:opacity .26s cubic-bezier(.16,.76,.35,1)}
+ .pin-pop.showing{animation:label-in .19s ease-out}
+ :is(.honey,.send,.solid,.underline,footer nav a) .icon,.more i,summary i{transition:translate .18s ease-out,transform .2s ease-out}
+ :is(.honey,.send,.solid,.underline,footer nav a):is(:active,:focus-visible) .icon{translate:3px}
+ footer nav a:is(:active,:focus-visible) .icon,.more:active i{translate:0 -3px}
+ dialog[open]{animation:unfold .22s cubic-bezier(.2,.7,.25,1)}
+ dialog[open]::backdrop{animation:shade .22s ease-out}
+ dialog.menu[open]{animation-name:open-edge}
+ details[open] > :not(summary){animation:label-in .22s ease-out}
+ #threshold .trace{transition:stroke-dashoffset .15s ease-out}
+ @media (max-width:760px),(hover:none),(pointer:coarse){
+  dialog[open],dialog[open]::backdrop,dialog.menu[open],details[open] > :not(summary),.pin-pop.showing{animation-duration:.14s}
+  .zone-light path{transition-duration:.15s}
+ }
+}
+@keyframes label-in{from{opacity:.48;clip-path:inset(0 0 42% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes unfold{from{opacity:.75;clip-path:inset(3% 3% 9% 3%)}to{opacity:1;clip-path:inset(0)}}
+@keyframes open-edge{from{clip-path:inset(0 46% 0 0)}to{clip-path:inset(0)}}
+@keyframes shade{from{opacity:.3}to{opacity:1}}
+/* The stage never moves inside this track. Only individual subjects do. */
+@media screen{
+ #construction[data-active]{height:calc(var(--usable) + var(--travel));background:var(--sheet);overflow-anchor:none}
+ [data-active]>.workshop{position:sticky;top:0;height:var(--usable);isolation:isolate;overflow:clip}
+ [data-active]>.workshop:before{content:"";position:absolute;inset:0;background:var(--process-field);opacity:var(--nightfall,0)}
+ #construction[data-active] .workshop>section{position:absolute;inset:0;padding:0;display:grid;align-content:center;grid-template-columns:100%;background:transparent;overflow:visible}
+ [data-active] .workshop>[inert]{pointer-events:none}
+ [data-active] #estimate .width{border:0;padding-top:0}
+ [data-active] #process .width{padding-block:0}
+ [data-active] #process .beam-clip{inset-block:calc((100% - var(--usable)) * .5)}
+ [data-active] .estimate-sheet{background:transparent;box-shadow:none;isolation:isolate;position:relative}
+ [data-active] .estimate-sheet:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--estimate-base);box-shadow:0 8px 24px #6048310a;clip-path:inset(-5% var(--return,-5%) -5% var(--paper,100%))}
+}
+@media (prefers-reduced-motion:reduce){
+ .swing,.zone-light:not(:has([opacity="1"])){display:none}
+ #threshold .trace{stroke-dashoffset:0}
+ html:has(#threshold[data-phase=pending]) .dusk .bounce{opacity:1}
+}
+@media print{
+ #threshold{display:none!important}
+ .workshop [style],.art-scene [style],.map-surface,[data-layer=poster]{opacity:1!important;clip-path:none!important;translate:none!important}
+}
+/* The price itself and its qualification never count or fade. */
+#construction:not([data-active]) .bill[style*="--rule"]{border-color:transparent;position:relative}
+#construction:not([data-active]) .bill[style*="--rule"]:before{content:"";position:absolute;inset:-1px 0 auto;border-top:1px dashed #bbada0;transform-origin:0 50%;transform:scaleX(var(--rule))}
+@media (hover:hover) and (pointer:fine) and (min-width:761px) and (prefers-reduced-motion:no-preference){
+ html[data-hand=mouse] :is(.honey,.send,.solid,.underline):hover .icon{translate:3px}
+ html[data-hand=mouse] footer nav a:hover .icon{translate:0 -3px}
+}
+
+.open-plan[style*="--underprint"]{background:linear-gradient(to bottom,#0e121c3b,#080d12e8 82%),var(--underprint) 72% center/cover no-repeat}
+

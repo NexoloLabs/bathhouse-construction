@@ -16,7 +16,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary,button,a,select,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-a:hover,button:not(:disabled):hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+a:hover:where(html[data-hand=mouse] *),button:not(:disabled):hover:where(html[data-hand=mouse] *),summary:hover:where(html[data-hand=mouse] *){text-decoration:underline;text-underline-offset:.2em}
 img,svg,picture{display:block;max-width:100%;height:auto}
 img{width:100%}
 h1,h2,h3,blockquote{font-weight:400}
@@ -37,22 +37,21 @@ small,.disclosure{font-size:clamp(12px,.9vw,16px);line-height:1.43}
 .mark .tagline{font-size:clamp(10px,.92vw,17px)}
 .honey,.solid,.send,.copy{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.88em;line-height:1.3;min-height:46px;font-weight:500;padding:.95em 1.8em}
 .honey{border-radius:8em;background:linear-gradient(155deg,var(--control-light) 0%,var(--action) 48%,var(--control-deep) 100%);box-shadow:inset 0 1px 0 #fff6ddba,inset 0 -2px 3px #8e4a181c,0 4px 14px #2c130b29;color:var(--inverse);font-size:clamp(12px,1.18vw,22px);font-weight:600;letter-spacing:.085em;text-transform:uppercase}
-.honey:hover,.send:hover,.solid:hover,.copy:hover{filter:brightness(1.09);text-decoration:none}
+.honey:hover:where(html[data-hand=mouse] *),.send:hover:where(html[data-hand=mouse] *),.solid:hover:where(html[data-hand=mouse] *),.copy:hover:where(html[data-hand=mouse] *){filter:brightness(1.09);text-decoration:none}
 .honey:active,.send:active,.solid:active,.copy:active{filter:brightness(.91)}
 .honey svg{width:1.32em;height:1.32em}
 .solid,.copy{background:var(--ink);color:var(--cream)}
 .underline,.more{display:inline-flex;gap:1em;align-items:center;min-height:44px;font-weight:500;border-bottom:1px solid currentColor;font-size:.98em}
-.underline:hover,.more:hover{color:var(--accent);text-decoration:none}
-.light .underline:hover,.light .more:hover,.dialog-page .underline:hover{color:var(--focus-light)}
+.underline:hover:where(html[data-hand=mouse] *),.more:hover:where(html[data-hand=mouse] *){color:var(--accent);text-decoration:none}
+.light .underline:hover:where(html[data-hand=mouse] *),.light .more:hover:where(html[data-hand=mouse] *),.dialog-page .underline:hover:where(html[data-hand=mouse] *){color:var(--focus-light)}
 .more{margin-block:20px 10px}
 summary i,.more i{display:inline-block;width:10px;height:10px;flex:none;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);margin:0 4px 5px}
 details[open]>summary i{transform:rotate(225deg);margin-block:5px 0}
 .close{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px}
 .close>span:before,.close>span:after{content:"";position:absolute;background:currentColor;top:50%;left:50%;width:21px;height:1.5px;transform:translate(-50%,-50%) rotate(45deg)}
 .close>span:after{transform:translate(-50%,-50%) rotate(-45deg)}
-.close:hover{background:#96826b33;text-decoration:none}
+.close:hover:where(html[data-hand=mouse] *){background:#96826b33;text-decoration:none}
 .sr,.skip:not(:focus){position:absolute;overflow:hidden;white-space:nowrap;clip-path:inset(50%);height:1px;width:1px;padding:0;border:0}
 .skip:focus{position:absolute;top:8px;left:8px;z-index:99;background:var(--ink);color:#fff;padding:1em}
 @media (max-width:760px){h2{font-size:clamp(35px,8.6vw,57px)}.width{max-width:590px}.honey{font-size:12px;padding:1.06em 1.56em}.solid{padding-inline:1.35em}.mark .layer{width:clamp(86px,26vw,126px)}}
 @media (forced-colors:active){button,a,input,select,textarea{border:1px solid ButtonText}}
-

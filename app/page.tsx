@@ -1,3 +1,5 @@
+import {Daylight} from "./daylight";
+import {ReadyScreen} from "./roof";
 import {Art, Mark, Icon, Scene, FloorPlan} from "./art";
 import {
   data, samples, signature, nav, quick, notices, capacities as C, footer, pins, reasons, channels,
@@ -70,7 +72,7 @@ function Plot(){
   <div className="plot-paper">
    <div className="engraving" data-group="drafting">
     <span className="torn"><Art art="slip" id="slip" sizes="(max-width:760px) 35vw, 25vw"/><Art art="note" id="note" alt={signature.note} sizes="(max-width:760px) 22vw, 14vw"/></span>
-    <svg viewBox="0 0 320 232" className="arc" data-layer="arc" aria-hidden="true"><path d="M222 221C184 228 162 215 174 205C193 189 274 177 284 196C293 209 248 219 222 221Z" fill="none" stroke="currentColor" strokeWidth="1.25"/></svg>
+    <svg viewBox="0 0 320 232" className="arc" data-layer="arc" aria-hidden="true"><path pathLength="1" d="M222 221C184 228 162 215 174 205C193 189 274 177 284 196C293 209 248 219 222 221Z" fill="none" stroke="currentColor" strokeWidth="1.25"/></svg>
     <Art art="compass" className="compass" id="compass" sizes="(max-width:760px) 24vw, 13vw"/>
     <Art art="hand" className="hand" id="hand" sizes="(max-width:760px) 54vw, 28vw"/>
    </div>
@@ -249,13 +251,19 @@ export default function Page(){
   <a className="skip" href="#projects">Перейти к планировкам</a>
   <main>
    <Opening p={data.projects[0]}/>
+   <ReadyScreen/>
    <Cutaway p={data.projects[0]}/>
-   <Plot/><Projects/><Services/><Costs/><Process/><Solutions/><Reviews/><FAQ/><Contacts/>
+   <Plot/><Projects/>
+   <div id="construction"><div className="workshop">
+    <Services/><Costs/><Process/>
+   </div></div>
+   <Solutions/><Reviews/><FAQ/><Contacts/>
   </main>
   <footer id="footer"><div className="width">
    <Mark small/>
    <nav aria-label="Ссылки внизу страницы"><Links items={footer}/><a href="#opening">Наверх<Icon name="up"/></a></nav>
    <p>{notices.end}</p>
   </div></footer>
+  <Daylight/>
  </>
 }

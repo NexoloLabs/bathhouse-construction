@@ -2,6 +2,7 @@
 
 import { Children, useEffect, useRef, useState, type ReactNode, type FormEvent, type CSSProperties } from "react";
 import { channels, isExample, money, notices, pins, projectLabel, type Project } from "./content";
+import {ZoneLight} from "./zone-light";
 import { draft, nextChoice, type Mode, type Choice, type Summary, type Answers } from "./rules";
 
 type Kids={children:ReactNode};
@@ -32,7 +33,7 @@ export function More({children,initial,label,step,className,id}:Kids&{initial:nu
   if(!pending.current)return;
   pending.current=false;
   const item=idOf(id)?.children[n-(step??all.length)] as HTMLElement|undefined;
-  if(item){item.tabIndex=-1;item.focus({preventScroll:true});item.scrollIntoView({block:"nearest"})}
+  if(item){item.parentElement?.dispatchEvent(new CustomEvent("bath-more",{bubbles:true,detail:{start:item}}));item.tabIndex=-1;item.focus({preventScroll:true});item.scrollIntoView({block:"nearest"})}
  },[id,n,step,all.length]);
  return <><div id={id} className={className}>{all.slice(0,n)}</div>
  {n<all.length&&<button type="button" aria-controls={id} className="more" onClick={()=>{pending.current=true;setN(n+(step??all.length))}}>{label}<i aria-hidden="true"/></button>}</>;
@@ -46,6 +47,7 @@ export function Points({children}:Kids){
  function clear(){if(active!==null)buttons.current[active]?.focus({preventScroll:true});setActive(null)}
  return <div className="map-host" onKeyDown={e=>{if(e.key==="Escape")clear()}}>
   <div id="map-surface" className="map-surface">{children}
+   <ZoneLight current={selected?.id}/>
    {enhanced&&pins.map((p,i)=><button id={"pin-"+p.id} key={p.id} ref={btn=>{buttons.current[i]=btn}} className="pin" type="button" data-layer={"pin-"+p.id} style={{left:p.x+"%",top:p.y+"%","--pin-y":p.y} as CSSProperties} aria-label={p.name} aria-expanded={active===i} aria-controls="pin-pop" onClick={()=>active===i?clear():setActive(i)}><span aria-hidden="true"/></button>)}
    <div aria-live="polite" id="pin-pop" className={"pin-pop"+(selected?" showing":"")} style={selected?{"--x":selected.x+"%","--y":selected.y+"%"}as CSSProperties:undefined}>
     {selected&&<><strong>{selected.name}</strong><p>{selected.body}</p><button className="close" type="button" aria-label="Закрыть пояснение" onClick={clear}><span aria-hidden="true"/></button></>}

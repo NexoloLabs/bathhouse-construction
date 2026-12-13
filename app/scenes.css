@@ -9,7 +9,7 @@
 .pin>span{display:block;width:clamp(26px,3.48vw,66px);aspect-ratio:1;position:relative;border-radius:50%;background:radial-gradient(circle at 43% 35%,#fff5e0 0%,var(--pinfill) 62%,#d99d57);border:clamp(2px,.34vw,6px) solid #fff9f0;box-shadow:0 2px 6px #160e0580}
 .pin>span:before,.pin>span:after{content:"";position:absolute;background:var(--ink);top:50%;left:50%;width:45%;height:1.5px;transform:translate(-50%,-50%)}
 .pin>span:after{transform:translate(-50%,-50%) rotate(90deg)}
-.pin[aria-expanded=true]>span,.pin:hover>span,.pin:focus-visible>span{border-color:var(--honey);background:#fffaf0;box-shadow:0 0 0 2px #291b10,0 1px 5px #000b}
+.pin[aria-expanded=true]>span,.pin:hover:where(html[data-hand=mouse] *)>span,.pin:focus-visible>span{border-color:var(--honey);background:#fffaf0;box-shadow:0 0 0 2px #291b10,0 1px 5px #000b}
 .pin[aria-expanded=true]>span:after{display:none}
 .pin-pop{display:none}
 .pin-pop.showing{position:absolute;display:block;bottom:calc(100% - var(--y) + clamp(24px,2.4vw,47px));left:clamp(1%,var(--x) - 19%,53%);width:46%;min-width:212px;background:var(--cream);padding:clamp(13px,1.26vw,24px);color:var(--ink);--focus:var(--focus-light);font-size:clamp(14px,1vw,19px);border-radius:8px;line-height:1.45;box-shadow:0 6px 26px #0006;z-index:2}
@@ -64,7 +64,7 @@
 .project-card:focus-within{outline:2px solid var(--honey);outline-offset:4px}
 .open-plan{position:relative;display:flex;flex-direction:column;justify-content:end;width:100%;height:100%;min-height:clamp(210px,17vw,440px);padding-top:8.2vw;isolation:isolate}
 .project-grid>.project-card:first-child .open-plan{padding-top:14vw;min-height:25vw}
-.open-plan:hover .project-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.open-plan:hover:where(html[data-hand=mouse] *) .project-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 .project-text{display:block;padding:1.27vw 1.55vw;position:relative;z-index:1;width:100%;text-align:left;text-shadow:0 1px 6px #000}
 .project-name{text-transform:uppercase;display:block;font-size:clamp(23px,1.96vw,46px);line-height:1.13}
 .project-specs{display:flex;flex-wrap:wrap;gap:.47em .9em;align-items:end;margin-top:.85em;font-size:clamp(12px,.9vw,18px);line-height:1.22}
@@ -143,4 +143,3 @@
  .open-plan .view-secondary{--frame:min(82cqh,80cqw)}
  .art-scene:not(.dusk) .scrim{background:linear-gradient(to top,#010202f7,#02070bd9 23%,#020508ab 41%,transparent 76%)}
 }
-

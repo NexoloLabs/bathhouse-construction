@@ -9,7 +9,7 @@ html:has(dialog[open]){overflow:hidden}
 .menu .dialog-page,.menu .close{color:var(--heading);background:var(--night);--focus:var(--honey)}
 .menu nav{display:grid}
 .menu a{font-family:var(--display),serif;padding-block:.22em;font-size:clamp(25px,2.6vw,40px);line-height:1.21;min-height:44px;border-bottom:1px solid #ecd6bd38}
-.menu a:hover{color:var(--accent);text-decoration:none}
+.menu a:hover:where(html[data-hand=mouse] *){color:var(--accent);text-decoration:none}
 .project-dialog{width:min(94vw,1150px)}
 .dialog-art{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5vw;align-items:center}
 .dialog-art .art-scene{width:100%;aspect-ratio:1.81/1}
@@ -85,4 +85,3 @@ footer p{grid-column:1/-1;color:var(--muted);font-size:clamp(12px,.93vw,16px);pa
  #contacts .underline{font-size:.85em}
  footer nav{margin-block:24px;justify-content:start;column-gap:24px}
 }
-

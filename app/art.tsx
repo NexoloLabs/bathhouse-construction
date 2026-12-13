@@ -16,7 +16,7 @@ export function Art({art,id,className="",sizes="40vw",alt="",eager=false,main=fa
    <picture>
     {id==="opening-forest"&&<source media="(max-width:760px) and (max-aspect-ratio:13/25)" type="image/webp" srcSet="/assets/forest-mobile.webp" width={artwork["forest-mobile"].w} height={artwork["forest-mobile"].h}/>}
     {meta.v.length>1&&<source type="image/webp" srcSet={meta.v.map(n=>url(n)+" "+n+"w").join(", ")} sizes={sizes}/>}
-    <img {...props} alt={alt}/>
+    <img {...props} alt={alt} data-backup={url(meta.v[0])}/>
    </picture>
   </span>
  </span>
@@ -100,7 +100,9 @@ export function FloorPlan({p,id}:{p:Project;id:string}){
  return <svg data-layer={id} className="floor-plan" viewBox="0 0 400 240" role="img" aria-label={"Условная планировка «"+p.name+"». "+p.rooms}>
   <path d={s.deck??"M20 166v61h360v-61"} fill="var(--plan-base)" stroke="var(--plan-outline)" strokeWidth="1.5"/>
   <path d={s.walls} fill="none" stroke="var(--plan-walls)" strokeWidth="4.3" strokeLinecap="square"/>
-  <path d={s.doors} fill="none" stroke="var(--plan-doors)" strokeWidth="1.35"/>
+  <path className="swing-all" d={s.doors} fill="none" stroke="var(--plan-doors)" strokeWidth="1.35"/>
+  {s.doors.split(/(?=M)/).map((d,i)=><path className="swing" key={i} pathLength="1" d={d} fill="none" stroke="var(--plan-doors)" strokeWidth="1.35"/>)}
   {s.labels.map(([x,y,name],i)=><text key={i} x={x} y={y} textAnchor="middle" fill="var(--plan-label)" fontSize="14.8">{name}</text>)}
  </svg>
 }
+
