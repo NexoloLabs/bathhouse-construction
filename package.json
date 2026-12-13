@@ -1,0 +1,28 @@
+{
+  "name": "svoy-par",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app next.config.ts",
+    "build": "next build --webpack",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@fontsource/oranienbaum": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.1",
+    "typescript": "5.9.3"
+  },
+  "engines": {"node": ">=20.9.0"}
+}

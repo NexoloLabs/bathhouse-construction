@@ -1,0 +1,13 @@
+.next/
+node_modules/
+out/
+.env*
+*.tsbuildinfo
+*.log
+next-env.d.ts
+.vercel/
+.niche-qa/
+skills/
+PLAN.md
+ADAPTATION_GUIDE.md
+TEMPLATE_MANIFEST.json

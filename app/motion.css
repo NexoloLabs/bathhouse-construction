@@ -1,0 +1,59 @@
+/* A contact light without its object would read as a second lamp. */
+@media (scripting:enabled) {
+  .building:not(:has(img[data-ready])) .foundation { visibility:hidden }
+}
+@keyframes warmth {
+  0%,100% { filter:none }
+  41% { filter:brightness(1.095) saturate(1.13) }
+}
+@keyframes open-paper {
+  from { opacity:.9; translate:0 6px }
+  to { opacity:1; translate:0 0 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root[data-motion] {
+    --settle:cubic-bezier(.18,.7,.25,1);
+    --drift:1;
+  }
+  [data-motion] .building img[data-dawn] { animation:warmth 1.45s var(--settle) }
+  [data-motion] .miniature:has(.model[data-ready]) { opacity:calc(.69 + .31 * var(--progress,1)) }
+  [data-motion] .detail li > * {
+    translate:0 calc((1 - var(--progress,1)) * 9px * var(--drift));
+    opacity:calc(.73 + .27 * var(--progress,1))
+  }
+  [data-motion] .craft:has(.hand[data-ready]) .trace path {
+    stroke-dasharray:1;
+    stroke-dashoffset:calc((1 - var(--progress,1)) * .96)
+  }
+  [data-motion] .option .example[data-ready] {
+    transform:scale(calc(1 + .046 * var(--drift) * (1 - var(--progress,1))));
+    opacity:calc(.72 + .28 * var(--progress,1))
+  }
+  [data-motion] .question { transition:background-color .21s ease-out }
+  [data-motion] .question summary svg:last-child { transition:transform .26s var(--settle) }
+  [data-motion] #draft[open] { animation:open-paper .21s var(--settle) }
+  [data-motion] .pill svg,[data-motion] .requestHead svg,[data-motion] .toTop svg { transition:translate .24s var(--settle) }
+  [data-motion] .pill:active svg { translate:2px 0 }
+}
+@media (max-width:1100px) and (prefers-reduced-motion:no-preference) {
+  :root[data-motion] { --drift:.52 }
+  [data-motion] .building img[data-dawn] { animation-duration:.92s }
+}
+@media (min-width:1101px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  [data-motion] .panorama {
+    translate:calc(var(--camera-x,0) * -.23vw) calc(var(--camera-y,0) * -.28svh);
+    transition:translate .68s var(--settle)
+  }
+  [data-motion] .pine {
+    translate:calc(var(--camera-x,0) * -1.18vw) calc(var(--camera-y,0) * -.98svh);
+    transition:translate .54s var(--settle)
+  }
+  [data-motion] .example { transition:scale .64s var(--settle) }
+  [data-motion] .go { transition:background-color .24s,color .24s,border-color .24s }
+  [data-motion] .go svg { transition:translate .32s var(--settle) }
+  [data-motion] .variantName,[data-motion] nav a,[data-motion] .bridge { transition:color .22s ease-out }
+  [data-mouse] .option:hover .example { scale:1.048 }
+  [data-mouse] .option:hover .go svg { translate:1.5px -1.5px }
+  [data-mouse] .first:hover svg { translate:4px 0 }
+  [data-mouse] :is(.again,.requestHead,.copy):hover svg,[data-mouse] .toTop:hover svg { translate:0 -2px }
+}
