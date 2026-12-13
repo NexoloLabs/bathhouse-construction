@@ -1,0 +1,88 @@
+dialog{position:fixed;inset:0;padding:0;border:0;max-height:92dvh;background:var(--sheet);max-width:min(95vw,1300px);overscroll-behavior:contain}
+dialog::backdrop{background:#03070cd9}
+html:has(dialog[open]){overflow:hidden}
+.dialog-page{padding:0 clamp(19px,3.6vw,64px) clamp(24px,3.5vw,63px)}
+.close-slot{display:flex;justify-content:flex-end;position:sticky;top:0;z-index:5;pointer-events:none}
+.close-slot .close{pointer-events:auto;background:var(--sheet);border-radius:50%;margin-right:-15px}
+.dialog-page h2{font-size:clamp(33px,3.66vw,68px);margin-bottom:1.6vw}
+.menu{width:min(520px,94vw);margin:0 auto auto 0;height:100dvh;max-height:100dvh;background:var(--night)}
+.menu .dialog-page,.menu .close{color:var(--heading);background:var(--night);--focus:var(--honey)}
+.menu nav{display:grid}
+.menu a{font-family:var(--display),serif;padding-block:.22em;font-size:clamp(25px,2.6vw,40px);line-height:1.21;min-height:44px;border-bottom:1px solid #ecd6bd38}
+.menu a:hover{color:var(--accent);text-decoration:none}
+.project-dialog{width:min(94vw,1150px)}
+.dialog-art{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5vw;align-items:center}
+.dialog-art .art-scene{width:100%;aspect-ratio:1.81/1}
+.dialog-art .art-scene .scrim{background:linear-gradient(0deg,#02050d99,transparent 24%)}
+.dialog-art .view-lead .architecture{width:min(74cqw,136cqh);bottom:14%;right:10%}
+.dialog-art .view-secondary{--frame:100cqh}
+.views .layer{max-width:570px}
+.plan-copy{padding-top:1.1em;display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.plan-copy h3{margin-bottom:.55em}
+.plan-copy p{font-size:.92em;line-height:1.42;margin-bottom:.6em}
+.plan-copy small,.dialog-page .disclosure{color:var(--light-dim)}
+.dialog-page .disclosure{margin-top:1.2em}
+.plan-actions{display:flex;gap:1.6em;align-items:center;margin-top:1.3em;flex-wrap:wrap}
+#inquiry{padding-block:clamp(51px,6.5vw,130px) clamp(50px,5vw,104px)}
+.request-form{display:grid;grid-template-columns:45% 1fr;gap:6vw}
+.request-form h2{color:var(--pale)}
+.request-form fieldset{margin:clamp(24px,3vw,58px) 0 0;border:none;padding:0}
+.request-form fieldset label{display:flex;gap:.8em;align-items:center;min-height:44px;cursor:pointer;width:fit-content}
+.request-form fieldset input{margin:0;width:1em;height:1em;accent-color:var(--honey)}
+.request-form fieldset label:has(:checked){color:var(--honey)}
+.request-fields{min-width:0;grid-template-columns:minmax(0,1fr);display:grid;gap:1.14em}
+.request-fields textarea,.request-fields select,.contact-dialog textarea{display:block;background:none;border:none;border-bottom:1px solid #918783;min-height:44px;color:var(--heading);border-radius:0;width:100%;font-size:clamp(16px,1.15vw,22px);padding:.5em 0;resize:vertical;line-height:1.48}
+.request-fields label{font-size:.9em;color:var(--pale)}
+.request-fields option{color:var(--heading);background:var(--night)}
+.request-fields select{cursor:pointer}
+.request-fields [role=alert]{color:#ffbd92;font-weight:500;margin-top:.5em}
+.selected-project,.topic,.optional{font-size:.89em;color:var(--muted)}
+.selected-project{margin:.75em 0}.topic{display:flex;align-items:center;justify-content:space-between;gap:.6em;padding:.6em 0;border-block:1px dotted #e8ceb05e}
+.send{background:var(--action);color:var(--ink);justify-self:start;font-size:.95em;margin-top:1em}
+.send svg{width:1.1em}
+.request-fields small,#inquiry .disclosure{color:var(--muted)}
+#inquiry .disclosure{margin-top:2.6em}
+.contact-dialog{width:min(94vw,790px)}
+.contact-dialog h2{font-size:clamp(34px,3.22vw,49px)}
+.contact-dialog label,.contact-dialog>div>p{font-size:.92em}
+.contact-dialog label{display:block;margin:1.4em 0 .5em;font-weight:500}
+.contact-dialog textarea{border:1px solid #a68d77;color:var(--ink);padding:.85em;background:#fff9f4}
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.2em 0}
+.channels button{border:1px solid #9c8068;padding:.8em .4em;text-align:center;line-height:1.3}
+.channels small{display:block;margin-top:.55em;font-size:.75em}
+.copy{display:inline-flex;align-items:center;gap:1em}
+.copy i{border:1.5px solid currentColor;width:.83em;height:1em;position:relative;margin-left:.14em}
+.copy i:before{content:"";position:absolute;left:-.3em;top:-.32em;border:1.5px solid currentColor;border-width:1.5px 0 0 1.5px;width:.67em;height:.84em}
+.contact-dialog [role=status]{min-height:1.5em;color:#49300d;font-weight:500;margin:.65em 0}
+#contacts{isolation:isolate;position:relative;overflow:clip;padding-block:clamp(59px,7.2vw,164px)}
+#contacts>.layer{position:absolute;z-index:-3;inset:0}
+#contacts>.layer img{object-fit:cover;object-position:88% 55%}
+#contacts>.porch-clip{position:absolute;inset:0;z-index:-2;overflow:clip}#contacts .porch{position:absolute;left:52%;height:145%;top:-19%;width:max-content}
+#contacts .porch img{width:auto;max-width:none}
+#contacts h2{max-width:51%}
+#contacts p{margin-top:1em;max-width:50%}
+#contacts .underline{margin-top:1.6em;color:var(--accent)}
+footer{padding-block:clamp(32px,4.8vw,96px) clamp(29px,3vw,64px)}
+footer .width{display:grid;grid-template-columns:20% auto;align-items:center;gap:clamp(24px,3vw,56px)}
+footer .mark .layer{width:clamp(98px,9vw,150px)}
+footer nav{display:flex;flex-wrap:wrap;justify-content:end;gap:8px 3.1vw}
+footer nav a{min-height:44px;display:inline-flex;align-items:center;gap:.6em;font-size:.93em}
+footer p{grid-column:1/-1;color:var(--muted);font-size:clamp(12px,.93vw,16px);padding-top:1.1em;border-top:1px solid #ffffff32}
+@media(max-width:760px){
+ dialog{max-height:93dvh}
+ .dialog-page h2{margin-bottom:20px}
+ .dialog-art,.request-form,.plan-copy,footer .width{display:block}
+ .dialog-art .floor-plan,.plan-copy>div+div{margin-top:18px}
+ .plan-actions{gap:15px}
+ .request-form fieldset{margin-bottom:1.25em}
+ .channels{display:block}
+ .channels button{min-height:54px;width:100%;display:flex;align-items:center;gap:.4em;justify-content:space-between;padding-inline:.7em}
+ .channels button+button{margin-top:8px}.channels small{margin-top:0}
+ #contacts>.layer:not(.porch) img{object-position:88% 55%}
+ #contacts .porch{left:71%;height:161%;top:-24%}
+ #contacts:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#02070df2,#02070dae 58%,transparent 86%)}
+ #contacts h2,#contacts p{max-width:77%}
+ #contacts .underline{font-size:.85em}
+ footer nav{margin-block:24px;justify-content:start;column-gap:24px}
+}
+
