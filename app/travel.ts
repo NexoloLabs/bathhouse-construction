@@ -4,7 +4,8 @@ export type Stage = {
  destroy:()=>void;
 };
 const anchor=(name:string)=>document.getElementById(name.replace(/^#/,""));
-const top=(el:HTMLElement)=>el.getBoundingClientRect().top+scrollY;
+// The paper can already be stuck to the top when following its link backwards.
+const top=(el:HTMLElement)=>(el.id==="plot"&&el.parentElement?.hasAttribute("data-hold")?el.parentElement:el).getBoundingClientRect().top+scrollY;
 export function travel(signal:AbortSignal, current:()=>Stage|undefined, calm:()=>boolean){
  let frame=0, followLink=false;
  const cancel=()=>{

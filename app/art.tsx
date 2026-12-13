@@ -59,6 +59,7 @@ export function Scene({hero=false,p,slug}: {hero?:boolean;p:Project;slug:string}
    <Art art="deck-light" id={id("reflection")} className="deck bounce" eager={hero} sizes={hero?"(max-width:760px) 118vw, 95vw":sz}/>
    <span className="wall-contact" data-layer={id("occlusion")}/></>}
    <Art art={p.art} id={id("house")} className="house" main={hero} eager={hero} sizes={sz} alt={"Иллюстрация фасада бани "+projectLabel(p)}/>
+   {principal&&hero&&<span className="glazing" aria-hidden="true"><span className="sky-echo"/></span>}
    {hero&&<span className="chairs" data-group="terrace-seating">
     <Art art="chair-a" id={id("chair-a")} className="chair-a" eager sizes="(max-width:760px) 8vw, 6vw"/>
     <Art art="table-lamp" id={id("table")} className="lamp" eager sizes="(max-width:760px) 4vw, 3vw"/>
@@ -99,7 +100,7 @@ export function FloorPlan({p,id}:{p:Project;id:string}){
  const s=schemes[p.plan];
  return <svg data-layer={id} className="floor-plan" viewBox="0 0 400 240" role="img" aria-label={"Условная планировка «"+p.name+"». "+p.rooms}>
   <path d={s.deck??"M20 166v61h360v-61"} fill="var(--plan-base)" stroke="var(--plan-outline)" strokeWidth="1.5"/>
-  <path d={s.walls} fill="none" stroke="var(--plan-walls)" strokeWidth="4.3" strokeLinecap="square"/>
+  <path className="walls" pathLength="1" d={s.walls} fill="none" stroke="var(--plan-walls)" strokeWidth="4.3" strokeLinecap="square"/>
   <path className="swing-all" d={s.doors} fill="none" stroke="var(--plan-doors)" strokeWidth="1.35"/>
   {s.doors.split(/(?=M)/).map((d,i)=><path className="swing" key={i} pathLength="1" d={d} fill="none" stroke="var(--plan-doors)" strokeWidth="1.35"/>)}
   {s.labels.map(([x,y,name],i)=><text key={i} x={x} y={y} textAnchor="middle" fill="var(--plan-label)" fontSize="14.8">{name}</text>)}

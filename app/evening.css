@@ -1,0 +1,117 @@
+/* Evening glass. The mask is registered to the transparent house, not the viewport.
+   Never change the roof outlines, window mullions or load-bearing shadow. */
+.glazing,.light-pause{display:none}
+.sprig{height:0;position:relative;pointer-events:none;z-index:3}
+.handover{position:relative}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+ #opening[data-light] .glazing{display:block;position:absolute;inset:0;pointer-events:none;overflow:clip;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 754 439'%3E%3Cpath d='M424 211L494 143V248L424 244ZM511 126L559 79V253L511 249ZM572 85L628 168V258L572 254ZM646 191L692 260L646 258Z' /%3E%3C/svg%3E");mask-size:100% 100%;mask-repeat:no-repeat;mix-blend-mode:screen}
+ .sky-echo{display:block;position:absolute;width:73%;left:38%;height:62%;top:5%;background-size:cover;background-position:60% 48%;animation:sky-glint 11.6s ease-in-out infinite alternate both}
+ #opening[data-light] .bounce picture{animation:deck-glint 11.6s -.9s ease-in-out infinite alternate both}
+ #opening[data-light=pause] :is(.sky-echo,.bounce picture){animation-play-state:paused}
+ .light-pause:not([hidden]){display:grid;place-items:center;position:absolute;z-index:5;bottom:3.3svh;right:3.1vw;width:44px;height:44px;color:#fcf1da;background:#06090ab0;border:1px solid #f1d3ac85;border-radius:50%;transition:background-color .17s,color .17s}
+ .light-pause>span{display:block;width:11px;height:13px;border-inline:3px solid currentColor}
+ .light-pause[aria-pressed=true]>span{width:0;height:0;transform:translateX(1px);border-left:11px solid;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:0}
+ .light-pause:is(:active,:focus-visible){color:#111820;background:var(--honey)}
+ .handover[data-hold]{isolation:isolate}
+ .handover[data-hold] #plot{position:sticky;top:0}
+ .handover[data-hold] #projects{z-index:2}
+ .handover[data-hold] #projects:before{content:"";position:absolute;bottom:100%;width:100%;height:46px;background:linear-gradient(transparent,#100a082e);opacity:var(--fold,0);pointer-events:none}
+ #solutions,#reviews,#faq,#inquiry,#contacts,#cutaway,#projects,#services{position:relative}
+ /* The existing paper and night colours meet along their actual common edges. */
+ #reviews:before,#faq:before,#inquiry:before,#solutions:before,#services:before{content:"";pointer-events:none;position:absolute;inset:0 0 auto;height:clamp(25px,5vw,81px);opacity:var(--seam,0);background:linear-gradient(var(--from),transparent)}
+ #reviews:before{--from:var(--sheet)}
+ #faq:before{--from:var(--testimonial-paper)}
+ #solutions:before,#construction:not([data-active]) #services:before{--from:#9d80604d}
+ #inquiry:before{--from:#513d2d7a}
+ [data-active] #services:before{display:none}
+ #faq .questions details{position:relative;border-bottom-color:transparent}
+ #faq .questions details:after{position:absolute;content:"";height:1px;width:100%;bottom:-1px;left:0;transform:scaleX(var(--stroke,1));transform-origin:0 0;background:#baaa99;pointer-events:none}
+ #faq .questions details:focus-within:after,#faq .questions details[open]:after{transform:none;background:#945e30}
+ #inquiry textarea:focus,#inquiry select:focus{border-color:var(--honey)}
+ .open-plan:focus-visible .project-name{text-decoration:underline;text-underline-offset:.18em}
+ :is(.own,.mark,.quick a,summary,a,button):active:not(:disabled){filter:brightness(.86)}
+ nav a:active,.mark:active{color:var(--honey)}
+ .pin:active span{scale:.9}
+ .pin:focus-visible>span,.pin[aria-expanded=true]>span{scale:1!important;opacity:1!important}
+ .floor-plan path.walls{stroke-linejoin:round}
+ .floor-plan text{transition:fill .26s}
+ .project-dialog .art-scene,.project-dialog .views .layer{pointer-events:auto}
+ .project-dialog[open] [data-plan]:not([hidden])>.dialog-art .floor-plan .walls{animation:joinery .38s ease-out both}
+ .request-fields:focus-within .optional{color:var(--heading)}
+ .choice-face:focus-within{color:var(--focus)}
+ .estimate-sheet .choice-face:focus-within{color:var(--focus-light)}
+ /* Avoid an oversized reveal surface when many client records are expanded. */
+ html[data-ledger] dialog[open],html[data-ledger] dialog[open]::backdrop{animation:none}
+ html[data-ledger] dialog[open] .dialog-page>h2,html[data-ledger] dialog[open] [data-plan]:not([hidden]) h2{animation:heading-set .18s ease-out}
+}
+@keyframes sky-glint{
+ 0%{transform:translateX(-22%) translateY(3%);opacity:.11}
+ 39%{opacity:.37}
+ 71%{opacity:.27}
+ 100%{transform:translateX(15%) translateY(-2%);opacity:.48}
+}
+@keyframes deck-glint{
+ 0%{opacity:.72} 36%{opacity:.98} 68%{opacity:.82} 100%{opacity:1}
+}
+@keyframes joinery{from{stroke-dasharray:1;stroke-dashoffset:.37}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes heading-set{from{opacity:.73;translate:5px 0}}
+@media screen and (max-width:760px) and (prefers-reduced-motion:no-preference){
+ .light-pause:not([hidden]){top:clamp(56px,17svh - 51px,109px);bottom:auto;right:3vw}
+ .sky-echo{animation-duration:14s}
+ #opening[data-light] .bounce picture{animation-duration:14s}
+}
+@media screen and (max-height:540px) and (orientation:landscape) and (prefers-reduced-motion:no-preference) {
+ .light-pause:not([hidden]){top:22svh;right:2.5vw}
+}
+@media screen and (hover:hover) and (pointer:fine) and (min-width:761px) and (prefers-reduced-motion:no-preference){
+ /* Hover never owns the scroll transform or the hit area. */
+ #main-title img{transition:filter .23s}
+ .sky img,.art-scene:not(.dusk) .forest img{transition:transform .65s cubic-bezier(.16,.76,.35,1)}
+ .house img,.bounce img,.mark img,.map-surface>.layer img,.torn img,.hand img,.compass img,.ring-crop img,.pieces img,.views img,.layer[data-layer=evening] img,.leaf-edge img,.beam-clip img,.porch-clip img,.callout img,.index img,.poster img{transition:filter .36s ease-out,transform .52s cubic-bezier(.21,.72,.24,1)}
+ .floor-plan path{transition:stroke .24s,fill .32s,stroke-width .24s}
+ article .layer img,.map-surface>.layer img{transform-origin:50% 95%}
+ .project-text .icon,footer .icon,.toggle-menu .icon,.own .icon,.more i,.send svg,.close>span,.copy i{transition:translate .18s,color .18s,scale .2s,rotate .22s}
+ .arc{transition:color .25s,stroke-width .25s}
+ .jobs h3,.steps h3,#questions summary,.channels button,.copy,.bill li,.project-select .choice-face{transition:color .18s,background-color .18s}
+ html[data-hand=mouse] #main-title:hover img{filter:sepia(.44) saturate(1.47)}
+ html[data-hand=mouse] .poster [data-near] img{filter:brightness(1.15);transform:translateX(3px)}
+ html[data-hand=mouse] .light-pause:hover{background:var(--honey);color:var(--night)}
+ html[data-hand=mouse] :is(.open-plan:hover,.open-plan:focus-visible,.dialog-art .art-scene:hover) :is(.sky img,.forest img){transform:scale(1.046) translate(-1.6%,.4%)}
+ html[data-hand=mouse] .project-card:nth-child(even) .open-plan:hover .sky img{transform:scale(1.05) translate(1.7%,-1.2%)}
+ html[data-hand=mouse] :is(.open-plan:hover,.open-plan:focus-visible,.dialog-art .art-scene:hover) .house img{filter:brightness(1.13) saturate(1.12)}
+ html[data-hand=mouse] :is(.open-plan:hover,.open-plan:focus-visible,.dialog-art .art-scene:hover) .bounce img{filter:brightness(1.3)}
+ html[data-hand=mouse] .open-plan:hover .icon{translate:0 -2px;color:var(--heading)}
+ html[data-hand=mouse] :is(.mark,.poster,.callout,.index):hover img{filter:brightness(1.14) contrast(1.18);transform:translateY(-2px)}
+ html[data-hand=mouse] :is(.toggle-menu,.more):hover :is(.icon,i){scale:1.13}
+ .plot-checks .icon{transition:stroke-width .18s,rotate .18s}
+ html[data-hand=mouse] .plot-checks>div:hover .icon{stroke-width:1.85;rotate:-6deg}
+ html[data-hand=mouse] :is(.own,.send,.copy):hover :is(.icon,svg,i){translate:3px -2px}
+ html[data-hand=mouse] .close:hover>span{rotate:12deg}
+ html[data-hand=mouse] .map-surface:hover>.layer img{filter:brightness(1.09) saturate(1.07)}
+ html[data-hand=mouse] .engraving:hover :is(.hand,.compass,.torn) img{filter:contrast(1.25) saturate(1.12)}
+ html[data-hand=mouse] .engraving:hover .arc{color:#7b421f;stroke-width:1.8}
+ html[data-hand=mouse] .rings:hover img{transform:translateX(-2.2%);filter:contrast(1.23)}
+ html[data-hand=mouse] :is(.leaf-edge,.beam-clip .post)[data-near] img{filter:brightness(1.16)}
+ html[data-hand=mouse] :is(.pieces article,.views .layer):hover img{transform:translateY(-2px) rotate(-1.7deg);filter:brightness(1.07) contrast(1.13)}
+ html[data-hand=mouse] .pieces article:nth-child(even):hover img{transform:translateX(3px) rotate(1.2deg)}
+ html[data-hand=mouse] .views .layer:hover img{transform:translateX(3px)}
+ html[data-hand=mouse] .floor-plan:hover .walls{stroke:#875128;stroke-width:5.25}
+ html[data-hand=mouse] .floor-plan:hover path:first-child{fill:#efd4ad}
+ html[data-hand=mouse] .floor-plan:hover text{fill:#64360e}
+ html[data-hand=mouse] .floor-plan:hover .swing{stroke-width:2.3}
+ html[data-hand=mouse] :is(.jobs>div,.bill li):hover,html[data-hand=mouse] .jobs>div:hover h3,html[data-hand=mouse] #questions summary:hover,html[data-hand=mouse] .project-select .choice-face:hover{color:#78411c}
+ html[data-hand=mouse] .steps>div:hover h3,html[data-hand=mouse] #inquiry :is(label,.choice-face):hover{color:var(--honey)}
+ html[data-hand=mouse] .request-start label:has(input:checked):hover{text-decoration:underline;text-underline-offset:.25em}
+ html[data-hand=mouse] .request-fields textarea:hover{border-color:var(--accent)}
+ html[data-hand=mouse] .contact-dialog textarea:hover{border-color:var(--focus-light)}
+ html[data-hand=mouse] .channels button:not(:disabled):hover,html[data-hand=mouse] .copy:not(:disabled):hover{background:#eadbc9}
+ html[data-hand=mouse] #contacts:hover [data-layer=evening] img{filter:brightness(1.15) saturate(1.11)}
+ html[data-hand=mouse] #contacts:hover [data-layer=porch] img{filter:brightness(1.09)}
+ html[data-hand=mouse] footer nav a:hover,html[data-hand=mouse] .menu a:hover{color:var(--honey)}
+}
+@media print{
+ .light-pause,.glazing{display:none!important}
+ .handover #plot{position:relative!important;top:auto}
+ [data-cue]{translate:none!important;opacity:1!important;scale:none!important}
+}

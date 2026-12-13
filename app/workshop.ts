@@ -12,7 +12,7 @@ const panels=()=>["services","estimate","process"].map(id=>get("#"+id));
 // registerPlugin performs the initial enable; only resume after an explicit
 // teardown. Enabling twice installs duplicate internal ticker work.
 let sleeping=false;
-export function install(reflow:()=>void):Stage{
+export function install(reflow:()=>void,releaseReading:()=>void):Stage{
  const root=get("#construction"), deck=get(".workshop");
  const sections=panels(), bodies=sections.map(el=>el.querySelector<HTMLElement>(".width")!);
  const own=new AbortController(), {signal}=own;
@@ -46,6 +46,9 @@ export function install(reflow:()=>void):Stage{
   stopAt=[];active=-1;
  }
  function build(heights:number[]){
+  // Let GSAP read the unmodified typesetting, not a half-entered row.
+  // Never leave an opacity from the ordinary flow on an inactive panel.
+  releaseReading();
   const h=innerHeight;
   const [a,b,c]=heights.map(v=>Math.round(.52*v+.09*h));
   const move1=Math.round(.52*h),move2=Math.round(.58*h);

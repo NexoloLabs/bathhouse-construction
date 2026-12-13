@@ -4,6 +4,8 @@ import {useEffect} from "react";
 import {prepare} from "./readiness";
 import {travel,type Stage} from "./travel";
 import {natural} from "./drawing";
+import {reflection} from "./reflection";
+import {reading} from "./reading";
 
 function feedback(signal:AbortSignal){
  const motions=new Map<HTMLElement,Animation>();
@@ -76,7 +78,10 @@ export function Daylight(){
     if(glow)animate(glow,[{opacity:.36},{opacity:1}],desktop?820:460);
     if(desktop&&garden)animate(garden,[{transform:"translateY(-2.2%) scale(1.05)"},{transform:"none"}],940);
    }
-   measure=natural(desktop,running.signal);
+   reflection(hero,running.signal);
+   const moving=natural(desktop,running.signal);
+   const type=reading(desktop,running.signal);
+   measure=()=>{moving();type()};
    if(desktop){
     void import("./depth").then(m=>{if(!running.signal.aborted)m.depth(hero,running.signal)}).catch(()=>{});
    }
@@ -87,7 +92,7 @@ export function Daylight(){
    // mobile / reduced path, as well as off the first-frame readiness barrier.
    const run=()=>void import("./workshop").then(m=>{
     if(running.signal.aborted)return;
-    stage=m.install(()=>measure?.());
+    stage=m.install(()=>measure?.(),type.release);
    }).catch(()=>{root.dataset.stageError="true"}).finally(()=>{
     if(initial&&location.hash&&!interacted&&!running.signal.aborted)navigator_.restore();
    });
@@ -106,7 +111,7 @@ export function Daylight(){
   window.addEventListener("bath-more",needMeasure,{signal});
   document.addEventListener("toggle",needMeasure,{signal,capture:true});
   const flowObserver=new ResizeObserver(needMeasure);
-  document.querySelectorAll("main>section").forEach(s=>flowObserver.observe(s));
+  document.querySelectorAll("main>section,.handover>section").forEach(s=>flowObserver.observe(s));
   prepare(signal,()=>{pending=false;reset()},needMeasure);
   return ()=>{
    dispose.abort();cancelAnimationFrame(scheduled);

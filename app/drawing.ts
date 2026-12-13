@@ -18,7 +18,9 @@ export function natural(desktop:boolean,signal:AbortSignal){
   let start=0,end=0,old=-1;
   lanes.push({
    read(){
-    const rect=dim(el),spot=rect.y+scrollY+rect.height*pivot;
+    const rect=dim(el),paper=el.closest("#plot");
+    const shift=paper?.parentElement?.hasAttribute("data-hold")?dim(paper).top-dim(paper.parentElement).top:0;
+    const spot=rect.y+scrollY+rect.height*pivot-shift;
     start=Math.max(0,Math.min(limit-1,spot-height*enter));
     end=Math.max(start+1,Math.min(limit,spot-height*finish));
    },
@@ -135,7 +137,7 @@ export function natural(desktop:boolean,signal:AbortSignal){
  function draw(){if(!raf&&!signal.aborted)raf=requestAnimationFrame(tick)}
  function measure(){dirty=true;draw()}
  const ro=new ResizeObserver(measure);
- for(const el of $$("main>section,#construction,footer"))ro.observe(el);
+ for(const el of $$("main>section,.handover>section,#construction,footer"))ro.observe(el);
  window.addEventListener("scroll",draw,{passive:true,signal});
  window.addEventListener("resize",measure,{signal});
  window.addEventListener("pageshow",measure,{signal});

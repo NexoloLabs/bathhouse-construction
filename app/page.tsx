@@ -37,6 +37,7 @@ function Opening({p}:{p:Project}){
    <p>{signature.intro}</p>
    <a className="honey" href="#projects"><Icon name="play"/>Выбрать проект</a>
   </div>
+  <button type="button" className="light-pause" aria-label="Пауза движения света" aria-pressed="false" hidden><span aria-hidden="true"/></button>
   <div className="index">
    <Art art="index" eager id="index" alt={signature.sampleNumber} sizes="(max-width:760px) 64px, 10vw"/>
    <span>Проект {projectLabel(p)}</span>
@@ -87,7 +88,7 @@ function Plot(){
    <figure className="rings"><span className="ring-crop"><Art art="tree" id="rings" sizes="(max-width:760px) 48vw, 29vw"/></span><figcaption>Древесина<br/>для бани</figcaption></figure>
   </div>
   <Note items={data.plot}/>
-  <div className="leaf-edge"><Art art="leaves" id="leaves" sizes="(max-width:760px) 40vw, 27vw"/></div>
+
  </section>
 }
 
@@ -253,7 +254,13 @@ export default function Page(){
    <Opening p={data.projects[0]}/>
    <ReadyScreen/>
    <Cutaway p={data.projects[0]}/>
-   <Plot/><Projects/>
+   <div className="handover">
+    <Plot/>
+    <div className="sprig" aria-hidden="true">
+     <div className="leaf-edge"><Art art="leaves" id="leaves" sizes="(max-width:760px) 40vw, 27vw"/></div>
+    </div>
+    <Projects/>
+   </div>
    <div id="construction"><div className="workshop">
     <Services/><Costs/><Process/>
    </div></div>
