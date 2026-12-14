@@ -41,14 +41,33 @@ html:has(#threshold[data-phase]) #contacts>.layer .art-object img:not([data-pixe
 @media screen{
  #construction[data-active]{height:calc(var(--usable) + var(--travel));background:var(--sheet);overflow-anchor:none}
  [data-active]>.workshop{position:sticky;top:0;height:var(--usable);isolation:isolate;overflow:clip}
- [data-active]>.workshop:before{content:"";position:absolute;inset:0;background:var(--process-field);opacity:var(--nightfall,0)}
+ /* Slide a prepainted soft edge, not a changing viewport-size alpha mask.
+    At 99 degrees the overhang is H*tan(9deg) and the upper stop H*sin(9deg).
+    The 36% penumbra takes 36/136 of the extended plane. Keep its left edge
+    transparent along the full diagonal even when the scroll stops halfway. */
+ [data-active]>.workshop:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--process-field);opacity:var(--nightfall,0)}
+ [data-active]>.workshop:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:0 auto 0 calc(-.158384 * var(--usable));width:calc((100% + var(--usable) * .158384) * 1.36);
+  background:linear-gradient(99deg,transparent calc(.156435 * var(--usable)),var(--sheet) calc(26.47059% + var(--usable)*.115027));
+  transform:translate3d(calc((var(--dusk-edge) - 18%) / 1.36),0,0)
+ }
  #construction[data-active] .workshop>section{position:absolute;inset:0;padding:0;display:grid;align-content:center;grid-template-columns:100%;background:transparent;overflow:visible}
  [data-active] .workshop>[inert]{pointer-events:none}
  [data-active] #estimate .width{border:0;padding-top:0}
  [data-active] #process .width{padding-block:0}
- [data-active] #process .beam-clip{inset-block:calc((100% - var(--usable)) * .5)}
- [data-active] .estimate-sheet{background:transparent;box-shadow:none;isolation:isolate;position:relative}
- [data-active] .estimate-sheet:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--estimate-base);box-shadow:0 8px 24px #6048310a;clip-path:inset(-5% var(--return,-5%) -5% var(--paper,100%))}
+ /* Crop the beam mask to the post plus its cast shadow. Preserve the
+    original 38.5% anchor within the two-gutter bleed. */
+ [data-active] #process .beam-clip{
+  inset-block:calc((100% - var(--usable)) * .5);left:calc(38.5% - var(--gutter)*.23 - 90px);width:calc(var(--usable)*.47 + 230px);right:auto;
+  mask-image:linear-gradient(#000 calc(var(--timber) - 20%),transparent calc(var(--timber) + 20%))
+ }
+ [data-active] #process .beam-clip .post{left:90px}
+ [data-active] .estimate-sheet{position:relative;box-shadow:0 8px 24px #6048310a}
+ [data-active] .estimate-sheet:before{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:-10px -15px 34px #50331c33;opacity:var(--curl,0)}
+ [data-active] #estimate{z-index:2}
+ [data-active] #process{z-index:1}
+ [data-active] .pieces .layer{transform-origin:50% 95%}
 }
 @media (prefers-reduced-motion:reduce){
  .swing,.zone-light:not(:has([opacity="1"])){display:none}
@@ -62,10 +81,10 @@ html:has(#threshold[data-phase]) #contacts>.layer .art-object img:not([data-pixe
 /* The price itself and its qualification never count or fade. */
 #construction:not([data-active]) .bill[style*="--rule"]{border-color:transparent;position:relative}
 #construction:not([data-active]) .bill[style*="--rule"]:before{content:"";position:absolute;inset:-1px 0 auto;border-top:1px dashed #bbada0;transform-origin:0 50%;transform:scaleX(var(--rule))}
-@media (hover:hover) and (pointer:fine) and (min-width:761px) and (prefers-reduced-motion:no-preference){
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) and (not (pointer:coarse)){
  html[data-hand=mouse] :is(.honey,.send,.solid,.underline):hover .icon{translate:3px}
  html[data-hand=mouse] footer nav a:hover .icon{translate:0 -3px}
 }
 
-.open-plan[style*="--underprint"]{background:linear-gradient(to bottom,#0e121c3b,#080d12e8 82%),var(--underprint) 72% center/cover no-repeat}
+.open-plan .architecture{transform-origin:50% 93%}
 

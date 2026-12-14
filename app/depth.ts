@@ -8,6 +8,7 @@ export function depth(hero:HTMLElement, signal:AbortSignal){
  function move(el:HTMLElement,x:number,y:number){
   // Extra width/height is proportional to the active gesture, zero at rest.
   el.style.translate=x.toFixed(2)+"px "+y.toFixed(2)+"px";
+  // Overscan grows with displacement and damps out with the gesture.
   el.style.scale=String(1+2.18*Math.max(Math.abs(x)/area.width,Math.abs(y)/(el===forest?sky:plants)));
  }
  let area=hero.getBoundingClientRect(),sky=forest.offsetHeight,plants=garden.offsetHeight;
@@ -22,8 +23,8 @@ export function depth(hero:HTMLElement, signal:AbortSignal){
    else{alive=true;view[i]+=delta*(1-Math.exp(-step/(i<2?115:88)))}
   }
   const [x,y,rx,ry]=view;
-  move(forest,-x*area.width*.0036,-y*sky*.0029);
-  move(garden,(-x*.008+rx*.0072)*area.width,(-y*.006+ry*.012)*plants);
+  move(forest,x*area.width*.021,y*sky*.011);
+  move(garden,(-x*.031+rx*.012)*area.width,(-y*.016+ry*.022)*plants);
   if(alive)raf=requestAnimationFrame(tick);
  }
  function start(){if(!raf&&enabled&&!document.hidden)raf=requestAnimationFrame(tick)}
@@ -34,11 +35,12 @@ export function depth(hero:HTMLElement, signal:AbortSignal){
   delete hero.dataset.mouse;
  }
  function point(e:PointerEvent){
-  if(e.pointerType!=="mouse"||!enabled)return;
+  if(!enabled)return;
+  if(e.pointerType!=="mouse"){leave();return}
   hero.dataset.mouse="true";
   const x=e.clientX/area.width;
   const y=(e.clientY+scrollY)/area.height;
-  target[0]=x*2-1;target[1]=y*2-1;
+  target[0]=Math.max(-1,Math.min(1,x*2-1));target[1]=Math.max(-1,Math.min(1,y*2-1));
   // Anchor at the visible crown of the closer right-hand sprig.
   const dx=(.858-x)*area.width,dy=(.912-y)*area.height,d=Math.hypot(dx,dy);
   const reach=Math.min(area.width*.263,area.height*.47);

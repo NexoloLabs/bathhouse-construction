@@ -58,6 +58,7 @@ export function Scene({hero=false,p,slug}: {hero?:boolean;p:Project;slug:string}
    {principal&&<><Art art="deck-clean" id={id("deck")} className="deck" eager={hero} sizes={hero?"(max-width:760px) 118vw, 95vw":sz}/>
    <Art art="deck-light" id={id("reflection")} className="deck bounce" eager={hero} sizes={hero?"(max-width:760px) 118vw, 95vw":sz}/>
    <span className="wall-contact" data-layer={id("occlusion")}/></>}
+   {principal&&hero&&<span className="flue" aria-hidden="true"><i/><i/><i/><i/></span>}
    <Art art={p.art} id={id("house")} className="house" main={hero} eager={hero} sizes={sz} alt={"Иллюстрация фасада бани "+projectLabel(p)}/>
    {principal&&hero&&<span className="glazing" aria-hidden="true"><span className="sky-echo"/></span>}
    {hero&&<span className="chairs" data-group="terrace-seating">

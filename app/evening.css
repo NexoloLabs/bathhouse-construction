@@ -1,14 +1,30 @@
 /* Evening glass. The mask is registered to the transparent house, not the viewport.
    Never change the roof outlines, window mullions or load-bearing shadow. */
-.glazing,.light-pause{display:none}
+.glazing,.flue,.light-pause{display:none}
 .sprig{height:0;position:relative;pointer-events:none;z-index:3}
 .handover{position:relative}
 
 @media screen and (prefers-reduced-motion:no-preference) {
  #opening[data-light] .glazing{display:block;position:absolute;inset:0;pointer-events:none;overflow:clip;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 754 439'%3E%3Cpath d='M424 211L494 143V248L424 244ZM511 126L559 79V253L511 249ZM572 85L628 168V258L572 254ZM646 191L692 260L646 258Z' /%3E%3C/svg%3E");mask-size:100% 100%;mask-repeat:no-repeat;mix-blend-mode:screen}
- .sky-echo{display:block;position:absolute;width:73%;left:38%;height:62%;top:5%;background-size:cover;background-position:60% 48%;animation:sky-glint 11.6s ease-in-out infinite alternate both}
- #opening[data-light] .bounce picture{animation:deck-glint 11.6s -.9s ease-in-out infinite alternate both}
- #opening[data-light=pause] :is(.sky-echo,.bounce picture){animation-play-state:paused}
+ .sky-echo{display:block;position:absolute;width:73%;left:38%;height:62%;top:5%;background-size:cover;background-position:90% 45%;animation:sky-glint 15s ease-in-out infinite alternate both}
+ #opening[data-light] .bounce picture{animation:deck-glint 15s -.9s ease-in-out infinite alternate both}
+ /* A narrow sky can drift in real time. Wide artwork uses the measured
+    scroll plate instead: idle motion stays local to the flue and glass. */
+ @media (max-width:760px){
+  #opening[data-light] .sky picture{animation:weather 18s ease-in-out infinite alternate both;transform-origin:75% 37%}
+ }
+ /* Real flue cap: 704–807px, y=15–50 in the supplied 1553×904 silhouette.
+    Mist belongs BEHIND the cap, not in front of the roof or the controls. */
+ #opening[data-light] .flue{display:block;position:absolute;left:48.6%;top:3.3%;width:11%;aspect-ratio:1.55;pointer-events:none}
+ .flue i{display:block;position:absolute;inset:0;transform-origin:30% 65%;background:
+  radial-gradient(ellipse at 38% 55%,#c7d7e6a8,transparent 54%),
+  radial-gradient(ellipse at 65% 34%,#b1c0cc92,transparent 40%),
+  radial-gradient(ellipse at 36% 68%,#d1e2eb95,transparent 30%);
+  animation:kettle 6.8s linear infinite both}
+ .flue i:nth-child(2){animation-delay:-1.7s;--gust:16%}
+ .flue i:nth-child(3){animation-delay:-3.4s;--gust:-11%}
+ .flue i:nth-child(4){animation-delay:-5.1s;--gust:8%}
+ #opening[data-light=pause] :is(.sky-echo,.bounce picture,.sky picture,.flue i){animation-play-state:paused}
  .light-pause:not([hidden]){display:grid;place-items:center;position:absolute;z-index:5;bottom:3.3svh;right:3.1vw;width:44px;height:44px;color:#fcf1da;background:#06090ab0;border:1px solid #f1d3ac85;border-radius:50%;transition:background-color .17s,color .17s}
  .light-pause>span{display:block;width:11px;height:13px;border-inline:3px solid currentColor}
  .light-pause[aria-pressed=true]>span{width:0;height:0;transform:translateX(1px);border-left:11px solid;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:0}
@@ -45,11 +61,22 @@
  html[data-ledger] dialog[open],html[data-ledger] dialog[open]::backdrop{animation:none}
  html[data-ledger] dialog[open] .dialog-page>h2,html[data-ledger] dialog[open] [data-plan]:not([hidden]) h2{animation:heading-set .18s ease-out}
 }
+@keyframes weather{
+ 0%{transform:translate3d(-2.2%,-1%,0) scale(1.115)}
+ 100%{transform:translate3d(6.7%,1.4%,0) scale(1.115)}
+}
+@keyframes kettle{
+ 0%{transform:translate3d(-30%,-57%,0) scale(.24,.56) rotate(-17deg);opacity:0}
+ 12%{transform:translate3d(-26%,-75%,0) scale(.35,.76) rotate(-13deg);opacity:.54}
+ 36%{transform:translate3d(calc(-12% + var(--gust,0%)),-120%,0) scale(.85,1.08) rotate(-22deg);opacity:.42}
+ 65%{transform:translate3d(calc(35% + var(--gust,0%)),-169%,0) scale(1.44,1.22) rotate(-19deg);opacity:.23}
+ 100%{transform:translate3d(112%,-230%,0) scale(2.23,1.48) rotate(-12deg);opacity:0}
+}
 @keyframes sky-glint{
- 0%{transform:translateX(-22%) translateY(3%);opacity:.11}
+ 0%{transform:translateX(-22%) translateY(3%);opacity:.18}
  39%{opacity:.37}
  71%{opacity:.27}
- 100%{transform:translateX(15%) translateY(-2%);opacity:.48}
+ 100%{transform:translateX(15%) translateY(-2%);opacity:.59}
 }
 @keyframes deck-glint{
  0%{opacity:.72} 36%{opacity:.98} 68%{opacity:.82} 100%{opacity:1}
@@ -58,13 +85,14 @@
 @keyframes heading-set{from{opacity:.73;translate:5px 0}}
 @media screen and (max-width:760px) and (prefers-reduced-motion:no-preference){
  .light-pause:not([hidden]){top:clamp(56px,17svh - 51px,109px);bottom:auto;right:3vw}
- .sky-echo{animation-duration:14s}
+ .sky-echo{animation-duration:18s}
+ .flue{opacity:.96}
  #opening[data-light] .bounce picture{animation-duration:14s}
 }
 @media screen and (max-height:540px) and (orientation:landscape) and (prefers-reduced-motion:no-preference) {
  .light-pause:not([hidden]){top:22svh;right:2.5vw}
 }
-@media screen and (hover:hover) and (pointer:fine) and (min-width:761px) and (prefers-reduced-motion:no-preference){
+@media screen and (min-width:761px) and (prefers-reduced-motion:no-preference) and (not (pointer:coarse)){
  /* Hover never owns the scroll transform or the hit area. */
  #main-title img{transition:filter .23s}
  .sky img,.art-scene:not(.dusk) .forest img{transition:transform .65s cubic-bezier(.16,.76,.35,1)}
@@ -111,7 +139,39 @@
  html[data-hand=mouse] footer nav a:hover,html[data-hand=mouse] .menu a:hover{color:var(--honey)}
 }
 @media print{
- .light-pause,.glazing{display:none!important}
+ .light-pause,.glazing,.flue{display:none!important}
  .handover #plot{position:relative!important;top:auto}
  [data-cue]{translate:none!important;opacity:1!important;scale:none!important}
+}
+
+@media screen and (prefers-reduced-motion:no-preference){
+ .callout{transform:translateY(calc(-19px * var(--lift,0)))}
+ .plot-checks>[style*="--outline"]{position:relative}
+ @supports (mask-image:conic-gradient(black 50%,transparent 0)){
+  .plot-checks>[style*="--outline"]{border-color:transparent}
+  .plot-checks>[style*="--outline"]:before{
+   content:"";position:absolute;pointer-events:none;inset:-1px;border:1px solid #d5c9bf;border-radius:inherit;
+   mask-image:conic-gradient(from 270deg,black var(--outline,100%),transparent 0);
+  }
+  .plot-checks>[style*="--outline"]:nth-child(3):before{border-color:#dca56b}
+ }
+ .jobs>[style*="--stroke"],footer .width>p[style*="--stroke"]{position:relative;border-top-color:transparent}
+ .jobs>[style*="--stroke"]:before,footer .width>p[style*="--stroke"]:before{
+  content:"";position:absolute;inset:-1px 0 auto;pointer-events:none;border-top:1px solid #bcae9e;
+  transform-origin:left;transform:scaleX(var(--stroke,1));
+ }
+ footer .width>p[style*="--stroke"]:before{border-color:#ffffff32;transform-origin:right}
+ #construction:not([data-active]) .beam-clip[style*="--timber"]{
+  mask-image:linear-gradient(#000 calc(var(--timber) - 20%),transparent calc(var(--timber) + 20%))
+ }
+ #solutions .walls[style]{stroke-dasharray:1}
+ #remarks figure{position:relative;isolation:isolate}
+ #remarks figure:before{
+  content:"";position:absolute;inset:-25% -4%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 38% 55%,var(--sheet),transparent 70%);opacity:var(--paper-light,0)
+ }
+ .request-fields textarea[style*="--line"]:not(:focus){
+  background:linear-gradient(#918783,#918783) left bottom / var(--line) 1px no-repeat;border-color:transparent
+ }
+ .request-fields textarea[style*="--line"]:is(:focus,:active){border-bottom-color:var(--honey)}
 }

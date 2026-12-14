@@ -37,8 +37,13 @@ export function Daylight(){
   const hero=document.getElementById("opening")!;
   const calm=matchMedia("(prefers-reduced-motion: reduce)");
   const fine=matchMedia("(hover: hover) and (pointer:fine) and (min-width:761px)");
+  const coarse=matchMedia("(pointer:coarse)");
   const wide=matchMedia("(min-width:1201px) and (min-height:600px)");
-  const profile=()=>[calm.matches,fine.matches,wide.matches,navigator.maxTouchPoints].join("/");
+  // Some devices temporarily report neither coarse nor fine when the primary
+  // pointer changes. A real mouse may resume the scene, never a synthetic tap.
+  let mouseSeen=false;
+  const fineInput=()=>fine.matches||(mouseSeen&&!coarse.matches&&innerWidth>=761);
+  const profile=()=>[calm.matches,fineInput(),wide.matches].join("/");
   let settings="",pending=true,first=true,scheduled=0,interacted=false;
   let mode=new AbortController(),stage:Stage|undefined,measure:(()=>void)|undefined;
   const navigator_=travel(signal,()=>stage,()=>calm.matches);
@@ -55,7 +60,7 @@ export function Daylight(){
    settings=profile();clean();
    const running=new AbortController();
    mode=running;
-   const desktop=fine.matches&&navigator.maxTouchPoints===0;
+   const desktop=fineInput();
    if(desktop){
     const doc=document.documentElement;
     const unset=()=>{delete doc.dataset.hand};
@@ -88,7 +93,7 @@ export function Daylight(){
    if(!desktop||!wide.matches){openHash();return}
    const initial=first;
    first=false;
-   // Only the desktop story needs GSAP. Keep its transfer off the critical
+   // Only the desktop story needs the workshop ruler. Keep its transfer off the critical
    // mobile / reduced path, as well as off the first-frame readiness barrier.
    const run=()=>void import("./workshop").then(m=>{
     if(running.signal.aborted)return;
@@ -105,7 +110,18 @@ export function Daylight(){
   function schedule(){
    if(!scheduled)scheduled=requestAnimationFrame(()=>{scheduled=0;reset()});
   }
-  [calm,fine,wide].forEach(m=>m.addEventListener("change",reset,{signal}));
+  function pointer(e:PointerEvent){
+   if(!e.isTrusted)return;
+   const mouse=e.pointerType==="mouse";
+   if(mouse===mouseSeen)return;
+   mouseSeen=mouse;
+   if(!pending&&profile()!==settings)reset();
+  }
+  window.addEventListener("pointermove",pointer,{signal,capture:true,passive:true});
+  window.addEventListener("pointerdown",pointer,{signal,capture:true,passive:true});
+  [calm,fine,coarse,wide].forEach(m=>m.addEventListener("change",()=>{
+   mouseSeen=false;reset();
+  },{signal}));
   window.addEventListener("resize",schedule,{signal});
   window.addEventListener("pageshow",schedule,{signal});
   window.addEventListener("bath-more",needMeasure,{signal});

@@ -51,8 +51,9 @@ export function natural(desktop:boolean,signal:AbortSignal){
   for(const item of lanes)item.reset();
   lanes=[];
   if(desktop){
-   drift(layer("opening-forest"),.47,.84,.13,.51,.28,.013,true);
-   drift(layer("opening-garden"),.53,.92,.17,-1.34,-1.2,.032,true);
+   drift(layer("opening-plate"),.44,.55,.055,-.73,-.29,.017,true);
+   drift(layer("opening-forest"),.47,.48,.015,1.05,2.1,.048,true);
+   drift(layer("opening-garden"),.53,.7,.22,-2.14,-4.5,.052,true);
    const map=$(".map-surface"),host=$(".map-host");
    const width=host?.clientWidth||0;
    if(map&&host)add(host,.54,.88,.53,p=>{
@@ -62,44 +63,36 @@ export function natural(desktop:boolean,signal:AbortSignal){
    },()=>{if(signal.aborted||!map.matches(":focus-within,:has(.pin[aria-expanded=true]),:has(.pin:hover)")){map.style.removeProperty("translate");map.style.removeProperty("scale")}});
    drift(layer("rings"),.43,.83,.31,5,-2);
    drift(layer("leaves"),.51,.85,.23,-7.3,1.3);
-   drift(layer("porch"),.5,.87,.24,7.1,0);
+  }else{
+   // A local reveal of the same materials, never desktop pin or fake pointer.
+   drift(layer("rings"),.43,.95,.56,6.8,-2.2);
+   drift(layer("leaves"),.4,.93,.53,-6.8,1.7);
   }
+  drift(layer("porch"),.45,.9,.42,desktop?25:17,0);
+  drift(layer("evening"),.32,.93,.52,-1.4,0,.066);
   const wave=layer("wave"),edge=wave?.querySelector("path");
   if(wave&&edge){
    const original=edge.getAttribute("d")!;
    add(wave,.52,.9,.34,p=>{
-    const f=(1-p)*(desktop?1:.64);
+    const f=(1-p)*(desktop?1.14:.96);
     edge.setAttribute("d",p===1?original:"M0 10 C75 "+(-18+12*f)+" "+(98+32*f)+" "+(32-9*f)+" "+(165+32*f)+" "+(49-8*f)+" C238 "+(69-4*f)+" 268 "+(13+9*f)+" "+(330+39*f)+" "+(4+7*f)+" S479 "+(57-9*f)+" 596 22 L596 57H0Z");
    },()=>edge.setAttribute("d",original));
   }
   const arc=layer("arc"),line=arc?.querySelector("path");
   if(arc&&line)writing(line,arc,.93,.9,desktop?.55:.63);
-  const title=layer("poster");
-  if(title)add(title,.45,.91,desktop?.58:.62,p=>{
-   const widths=[0,.21,.4].map(delay=>(100*ease(cap((p-delay)/.6))).toFixed(2)+"%");
-   const [a,b,c]=widths;
-   // The three cut lines are in the measured transparent gutters, not through glyphs.
-   title.style.clipPath=p===1?"none":"polygon(0 0,"+a+" 0,"+a+" 28.5%,"+b+" 28.5%,"+b+" 64.5%,"+c+" 64.5%,"+c+" 100%,0 100%)";
-  },()=>title.style.removeProperty("clip-path"));
+  // Do not hide artwork behind a blurred study after it has decoded.
+  // The sky moves inside the card while the deck, house and ground shadow
+  // approach as one supported object. The printed poster is never cropped.
   for(const scene of $$("#projects .art-scene")){
    const tree=scene.querySelector<HTMLElement>(".forest");
-   const body=scene.querySelector<HTMLElement>(".house")||scene;
-   if(desktop&&tree){drift(tree,.48,.86,.29,-2.05,.34,.047);continue}
-   const side=body.getBoundingClientRect().x/innerWidth;
-   // A dim study of this project's sky is always there beneath the rising
-   // exposure. Even a fast arrival cannot present an empty catalogue frame.
-   const card=scene.parentElement!,sky=scene.querySelector<HTMLElement>(".sky .art-object")!;
-   const preview=getComputedStyle(sky).getPropertyValue("--study");
-   if(preview)card.style.setProperty("--underprint",preview);
-   const soft=CSS.supports("mask-image","linear-gradient(black,transparent)");
-   add(body,.56,.982-side*.028,desktop?.712-side*.078:.73,p=>{
-    const cut=(1-p)*(desktop?94:82);
-    if(soft)scene.style.maskImage=p===1?"none":"linear-gradient(to bottom,transparent "+(cut-11).toFixed(2)+"%,#000 "+cut.toFixed(2)+"%)";
-    else scene.style.clipPath=p===1?"none":"inset("+cut.toFixed(2)+"% 0 0 0)";
-   },()=>{
-    card.style.removeProperty("--underprint");
-    scene.style.removeProperty("mask-image");scene.style.removeProperty("clip-path");
-   });
+   const sky=scene.querySelector<HTMLElement>(".sky");
+   const house=scene.querySelector<HTMLElement>(".architecture");
+   const side=dim(scene).left/innerWidth;
+   if(tree)drift(tree,.46,.88,.39,-2.65,.43,.06);
+   if(sky)drift(sky,.48,.9,.44,tree?1.85:2.7*(side-.4),0,.057);
+   if(house)add(scene,.24,.92,.65-side*.034,p=>{
+    house.style.scale=(1+(1-p)*(tree?.068:.092)).toFixed(4);
+   },()=>house.style.removeProperty("scale"));
   }
   const root=$("#construction")!;
   if(!root.hasAttribute("data-active")){

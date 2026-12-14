@@ -37,7 +37,7 @@ function Opening({p}:{p:Project}){
    <p>{signature.intro}</p>
    <a className="honey" href="#projects"><Icon name="play"/>Выбрать проект</a>
   </div>
-  <button type="button" className="light-pause" aria-label="Пауза движения света" aria-pressed="false" hidden><span aria-hidden="true"/></button>
+  <button type="button" className="light-pause" aria-label="Пауза движения на первом экране" aria-pressed="false" hidden><span aria-hidden="true"/></button>
   <div className="index">
    <Art art="index" eager id="index" alt={signature.sampleNumber} sizes="(max-width:760px) 64px, 10vw"/>
    <span>Проект {projectLabel(p)}</span>
