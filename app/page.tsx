@@ -1,6 +1,7 @@
 import {Daylight} from "./daylight";
 import {ReadyScreen} from "./roof";
 import {Art, Mark, Icon, Scene, FloorPlan} from "./art";
+import {wavePath} from "./wave";
 import {
   data, samples, signature, nav, quick, notices, capacities as C, footer, pins, reasons, channels,
   projectLabel, projectCTA, money, groupNote, isExample, type Project, type Item, type LinkId
@@ -63,7 +64,7 @@ function Cutaway({p}:{p:Project}){
    <aside className="callout" data-layer="bridge"><span>На плане</span><Art art="five" id="zone-count" alt={signature.count} sizes="90px"/><span>зон бани</span></aside>
   </div>
   <div className="cut-edge">
-   <svg viewBox="0 0 596 57" preserveAspectRatio="none" aria-hidden="true" data-layer="wave"><path d="M0 10 C75 -18 98 32 165 49 C238 69 268 13 330 4 S479 57 596 22 L596 57H0Z"/></svg>
+   <svg viewBox="0 0 596 57" preserveAspectRatio="none" aria-hidden="true" data-layer="wave"><path d={wavePath()}/></svg>
   </div>
 
  </section>

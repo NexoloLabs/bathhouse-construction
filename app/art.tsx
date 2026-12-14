@@ -75,14 +75,18 @@ export function Scene({hero=false,p,slug}: {hero?:boolean;p:Project;slug:string}
 /** Editable top-view diagrams. Real gaps are left for doors; not construction drawings. */
 const schemes: Record<PlanStyle,{walls:string;doors:string;labels:[number,number,string][];deck?:string}>={
  direct:{
-  walls:"M20 165V20H380V165H328M292 165H219M185 165H80M48 165H20M142 20V60M142 90V165M244 20V104M244 136V165M20 105H96M128 105H142",
-  doors:"M142 90h30a30 30 0 0 0-30-30M244 136h32a32 32 0 0 0-32-32M185 165v34a34 34 0 0 0 34-34M292 165v36a36 36 0 0 0 36-36M48 165v32a32 32 0 0 0 32-32M128 105V73a32 32 0 0 0-32 32",
-  labels:[[74,59,"Парная"],[79,139,"Вход"],[193,56,"Моечная"],[307,76,"Комната"],[307,94,"отдыха"],[137,208,"Терраса"]]
+  // The main door opens to the lounge, with a dry alcove immediately to its
+  // left. The washroom has the other door to the terrace.
+  walls:"M20 165V20H380V165H372M342 165H219M185 165H20M142 20V72M142 103V165M232 20V55M232 86V165M232 106H334V121M334 152V165",
+  doors:"M142 103h31a31 31 0 0 0-31-31M232 86h31a31 31 0 0 0-31-31M185 165v34a34 34 0 0 0 34-34M342 165v30a30 30 0 0 0 30-30",
+  labels:[[75,84,"Парная"],[193,63,"Моечная"],[322,63,"Комната"],[322,81,"отдыха"],[283,140,"Предбанник"],[137,210,"Терраса"],[357,214,"Вход"]]
  },
  lounge:{
-  walls:"M20 165V20H380V165H328M292 165H20M142 20V60M142 90V165M244 20V104M244 136V165M20 105H96M128 105H142",
-  doors:"M142 90h30a30 30 0 0 0-30-30M244 136h32a32 32 0 0 0-32-32M292 165v36a36 36 0 0 0 36-36M128 105V73a32 32 0 0 0-32 32",
-  labels:[[75,59,"Парная"],[80,139,"Раздевалка"],[193,56,"Моечная"],[307,76,"Комната"],[307,94,"отдыха"],[137,208,"Терраса"]]
+  // Only one exterior door, through the changing room. The two wet rooms
+  // connect in order: lounge → washroom → steam room.
+  walls:"M20 165V20H380V165H328M292 165H20M142 20V72M142 103V165M244 20V55M244 86V165M244 106H290M322 106H380",
+  doors:"M142 103h31a31 31 0 0 0-31-31M244 86h31a31 31 0 0 0-31-31M322 106v-32a32 32 0 0 0-32 32M292 165v36a36 36 0 0 0 36-36",
+  labels:[[75,84,"Парная"],[193,63,"Моечная"],[329,48,"Комната"],[329,66,"отдыха"],[311,140,"Раздевалка"],[137,210,"Терраса"],[310,218,"Вход"]]
  },
  pod:{
   walls:"M20 165V32H380V165H327M291 165H20M222 32V113M222 145V165",

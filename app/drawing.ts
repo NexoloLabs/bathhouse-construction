@@ -1,3 +1,5 @@
+import {wavePath} from "./wave";
+
 // Bind scroll to the drawing's visible part, not to the start of its section.
 // Layout reads stay separate from frame writes; no entrance timers on re-entry.
 const cap=(n:number)=>Math.max(0,Math.min(1,n));
@@ -74,8 +76,7 @@ export function natural(desktop:boolean,signal:AbortSignal){
   if(wave&&edge){
    const original=edge.getAttribute("d")!;
    add(wave,.52,.9,.34,p=>{
-    const f=(1-p)*(desktop?1.14:.96);
-    edge.setAttribute("d",p===1?original:"M0 10 C75 "+(-18+12*f)+" "+(98+32*f)+" "+(32-9*f)+" "+(165+32*f)+" "+(49-8*f)+" C238 "+(69-4*f)+" 268 "+(13+9*f)+" "+(330+39*f)+" "+(4+7*f)+" S479 "+(57-9*f)+" 596 22 L596 57H0Z");
+    edge.setAttribute("d",wavePath((1-p)*(desktop?1.14:.96)));
    },()=>edge.setAttribute("d",original));
   }
   const arc=layer("arc"),line=arc?.querySelector("path");

@@ -29,9 +29,15 @@
 .callout{grid-area:3/2;justify-self:start;margin-left:2%;position:relative;z-index:2;width:clamp(210px,25vw,520px);padding:clamp(20px,2.6vw,48px) 2%;display:grid;place-items:center;gap:.45em;background:linear-gradient(112deg,#fffdfa,var(--cream));text-align:center;line-height:1.25;color:var(--inverse);border-radius:clamp(12px,1.5vw,31px);box-shadow:0 1.9vw 2.8vw -1vw #170f0733,0 5px 9px #0e08041f;font-size:clamp(13px,1.46vw,30px);letter-spacing:.085em;text-transform:uppercase;font-weight:600}
 .callout .layer{width:clamp(42px,4.7vw,98px)}
 .cut-edge{position:absolute;left:0;bottom:-1px;width:100%;isolation:isolate}
-.cut-edge svg{width:100%;fill:var(--sheet);height:clamp(65px,9.3vw,204px)}
+/* The same SVG fill extends into the paper below. A separate painted strip
+   can leave a one-pixel seam at fractional device scales. */
+.cut-edge svg{width:100%;fill:var(--sheet);height:clamp(65px,9.3vw,204px);overflow:visible}
 .cut-text .disclosure{max-width:90%;margin:1em 0 0 15.5%;font-size:clamp(12px,.89vw,16px);color:var(--muted)}
 #plot{color:var(--ink);background:var(--sheet);position:relative;padding-block:4.3vw 2.85vw;z-index:1}
+/* Keep the paper opaque as the sticky catalogue reverses through its tiles.
+   This changes only the compositing plane of the already-held plot. */
+.handover[data-hold]{background:var(--sheet)}
+.handover[data-hold] #plot{transform:translateZ(0)}
 #plot .disclosure{color:var(--light-dim);margin:2vw 6% 0 auto;max-width:49%}
 .plot-paper{position:relative;display:grid;grid-template-columns:49% 29% 21%;justify-content:space-between;align-items:center;width:100%;max-width:2300px;margin:auto}
 .engraving{width:76%;margin-left:24%;position:relative;aspect-ratio:320/232;isolation:isolate}
