@@ -12,10 +12,12 @@
 .pin[aria-expanded=true]>span,.pin:hover:where(html[data-hand=mouse] *)>span,.pin:focus-visible>span{border-color:var(--honey);background:#fffaf0;box-shadow:0 0 0 2px #291b10,0 1px 5px #000b}
 .pin[aria-expanded=true]>span:after{display:none}
 .pin-pop{display:none}
-.pin-pop.showing{position:absolute;display:block;bottom:calc(100% - var(--y) + clamp(24px,2.4vw,47px));left:clamp(1%,var(--x) - 19%,53%);width:46%;min-width:212px;background:var(--cream);padding:clamp(13px,1.26vw,24px);color:var(--ink);--focus:var(--focus-light);font-size:clamp(14px,1vw,19px);border-radius:8px;line-height:1.45;box-shadow:0 6px 26px #0006;z-index:2}
+.pin-pop.showing{position:absolute;display:block;bottom:calc(100% - var(--y) + clamp(24px,2.4vw,47px));left:min(clamp(1%,var(--x) - 19%,53%),calc(100% - max(212px,46%) - 6px));width:46%;min-width:212px;background:var(--cream);padding:clamp(13px,1.26vw,24px);color:var(--ink);--focus:var(--focus-light);font-size:clamp(14px,1vw,19px);border-radius:8px;line-height:1.45;box-shadow:0 6px 26px #0006;z-index:2}
 .pin-pop .close{position:absolute;top:3px;right:3px}
 .pin-pop strong{display:block;font-weight:600;margin:0 24px .54em 0}
-.map-surface:has(#pin-wash[aria-expanded=true]) .showing{left:45%;min-width:min(212px,54%)}
+/* Keep the opened annotation and its shadow within the drawing column.
+   The neighbouring disclosure and the bridge card remain readable. */
+.map-surface:has(#pin-wash[aria-expanded=true]) .showing{left:min(45%,calc(100% - max(46%,min(212px,54%)) - 6px));min-width:min(212px,54%)}
 .map-surface:has(:is(#pin-entry,#pin-deck)[aria-expanded=true]) .showing{top:calc(var(--y) + clamp(24px,2.4vw,47px));bottom:auto}
 .cut-text{grid-area:2/2;align-self:start;margin:2.55vw 0 1.8vw}
 .cut ol{list-style:none;display:grid;gap:clamp(16px,1.5vw,36px);max-width:28em}
